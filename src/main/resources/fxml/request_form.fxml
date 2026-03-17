@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controller.RequestFormController"
+            prefWidth="500"
+            maxHeight="800">
+
+    <content>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Легенда: пояснение про звездочки -->
+            <Label text="* — обязательные поля"
+                   style="-fx-text-fill: gray; -fx-font-size: 11px;"/>
+
+            <!-- Номер и Автор -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- Номер -->
+                <HBox spacing="10" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Номер:*" style="-fx-font-weight: bold;" prefWidth="50"/>
+                    <TextField fx:id="numberField" prefWidth="150"/>
+                </HBox>
+
+                <!-- Автор (текст для заявочного) -->
+                <HBox fx:id="authorTextContainer" spacing="10" alignment="CENTER_LEFT"
+                      managed="false" visible="false" HBox.hgrow="ALWAYS">
+                    <Label text="Автор:*" style="-fx-font-weight: bold;" prefWidth="50"/>
+                    <Label fx:id="authorLabel" style="-fx-background-color: #f0f0f0; -fx-padding: 5;" prefWidth="150"/>
+                </HBox>
+
+                <!-- Автор (выбор для дежурного) -->
+                <HBox fx:id="authorComboContainer" spacing="10" alignment="CENTER_LEFT"
+                      managed="false" visible="false" HBox.hgrow="ALWAYS">
+                    <Label text="Автор:*" style="-fx-font-weight: bold;" prefWidth="50"/>
+                    <ComboBox fx:id="authorComboBox" prefWidth="150"/>
+                </HBox>
+            </HBox>
+
+            <!-- Тип и Статус -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <HBox spacing="10" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Тип:*" style="-fx-font-weight: bold;" prefWidth="50"/>
+                    <ComboBox fx:id="typeComboBox" prefWidth="150"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                    <Label text="Статус:*" style="-fx-font-weight: bold;" prefWidth="50"/>
+                    <ComboBox fx:id="statusComboBox" prefWidth="150"/>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Комментарий:" prefWidth="80"/>
+                <TextField fx:id="commentField" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- Блок для полей CDEK (изначально скрыт) -->
+            <VBox fx:id="cdekFields" spacing="10" managed="false" visible="false">
+                <Label text="Заполняется для заявок типа &quot;СДЭК&quot;:" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Получатель:" prefWidth="80"/>
+                    <TextField fx:id="recipientField" promptText="Иванов Иван Иванович; +7(XXX)XXXXXXX" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Адрес СДЭК:" prefWidth="80"/>
+                    <TextField fx:id="cdekAddressField" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Блок для полей PODOLSK (изначально скрыт) -->
+            <VBox fx:id="podolskFields" spacing="10" managed="false" visible="false">
+                <Label text="Заполняется для заявок типа &quot;ПОДОЛЬСК&quot;:" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Этикетка:" prefWidth="80"/>
+                    <TextArea fx:id="deliveryAddressField"
+                              promptText="Текст для печати на посылке (локация, подразделение, контакт координатора...)"
+                              HBox.hgrow="ALWAYS"
+                              prefWidth="300"
+                              prefRowCount="3"
+                              wrapText="true"/>
+                </HBox>
+<!--                <HBox spacing="10" alignment="CENTER_LEFT">-->
+<!--                    <Label text="Волонтер-курьер:" prefWidth="80"/>-->
+<!--                    <TextField fx:id="courierNameField" HBox.hgrow="ALWAYS"/>-->
+<!--                </HBox>-->
+            </VBox>
+
+            <!-- Предметы заявки -->
+            <TitledPane text="Наполнение заявки" expanded="true">
+                <VBox spacing="10">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Наименование:"/>
+                        <ComboBox fx:id="itemComboBox" prefWidth="150"/>
+                        <Label text="Кол-во:"/>
+                        <TextField fx:id="quantityField" prefWidth="60"/>
+                        <Button text="➕ " fx:id="addItemButton"/>
+                    </HBox>
+
+                    <TableView fx:id="itemsTable" prefHeight="150">
+                        <columns>
+                            <TableColumn text="Наименование" fx:id="itemNameColumn" prefWidth="120"/>
+                            <TableColumn text="Кол-во" fx:id="itemQuantityColumn" prefWidth="50"/>
+<!--                            <TableColumn text="Описание" fx:id="itemDescriptionColumn" prefWidth="200"/>-->
+                            <TableColumn text="✖" fx:id="itemActionColumn" prefWidth="30"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </content>
+    <ButtonType fx:constant="OK" />
+    <ButtonType fx:constant="CANCEL" />
+</DialogPane>

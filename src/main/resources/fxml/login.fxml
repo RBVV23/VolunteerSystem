@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.LoginController"
+      prefWidth="400" prefHeight="300"
+      stylesheets="@/css/styles.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Волонтерская система">
+        <font>
+            <Font size="24"/>
+        </font>
+    </Label>
+
+    <Label text="Вход в систему">
+        <font>
+            <Font size="14"/>
+        </font>
+    </Label>
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <Label text="Логин:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="loginField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+
+        <Label text="Пароль:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="200"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Войти" fx:id="loginButton" prefWidth="100"/>
+        <Button text="Отмена" fx:id="cancelButton" prefWidth="100"/>
+    </HBox>
+
+    <Label fx:id="errorLabel" textFill="#80464c" visible="false"/>
+
+</VBox>

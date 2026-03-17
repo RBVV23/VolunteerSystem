@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controller.MainController"
+      stylesheets="@/css/styles.css"
+      prefWidth="1000" prefHeight="600">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Волонтерская система - Заявки">
+            <font>
+                <Font size="18"/>
+            </font>
+        </Label>
+    </HBox>
+
+    <!-- Панель управления (кнопки) -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="👤 Назначить" fx:id="assignButton"/>
+        <Button text="➕ Добавить" fx:id="addButton"/>
+        <Button text="✏️ Редактировать" fx:id="editButton"/>
+        <Button text="🗑️ Удалить" fx:id="deleteButton"/>
+        <Button text="🔄 Обновить" fx:id="refreshButton"/>
+        <Button text="📊 Статистика" fx:id="statisticsButton"/>
+        <Button text="👤 Об авторе" fx:id="aboutButton"/>
+        <Button text="🚪 Выйти" fx:id="logoutButton"/>
+        <Region HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Панель поиска -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="Введите номер заявки или комментарий" HBox.hgrow="ALWAYS"/>
+        <Button text="Найти" fx:id="searchButton"/>
+        <Button text="Сброс" fx:id="clearSearchButton"/>
+    </HBox>
+
+    <!-- Панель фильтров -->
+    <TitledPane fx:id="filterPane" text="Фильтры" expanded="false">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Тип:"/>
+            <ComboBox fx:id="typeFilter" prefWidth="90"/>
+
+            <Label text="Статус:"/>
+            <ComboBox fx:id="statusFilter" prefWidth="90"/>
+
+            <Label text="Автор:"/>
+            <ComboBox fx:id="authorFilter" prefWidth="120"/>
+
+            <Label text="Исполнитель:"/>
+            <ComboBox fx:id="assigneeFilter" prefWidth="120"/>
+
+            <Button text="Сбросить фильтры" fx:id="resetFiltersButton"/>
+        </HBox>
+    </TitledPane>
+
+    <!-- Таблица с заявками -->
+    <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="ID" fx:id="idColumn" prefWidth="30" visible="false"/>
+            <TableColumn text="Номер" fx:id="numberColumn" prefWidth="85"/>
+            <TableColumn text="Тип" fx:id="typeColumn" prefWidth="80"/>
+            <TableColumn text="Состав" fx:id="itemsColumn" prefWidth="180"/>
+            <TableColumn text="Автор" fx:id="authorColumn" prefWidth="120"/>
+            <TableColumn text="Исполнитель" fx:id="assigneeColumn" prefWidth="120"/>
+            <TableColumn text="Статус" fx:id="statusColumn" prefWidth="80"/>
+            <TableColumn text="Дата" fx:id="dateColumn" prefWidth="80"/>
+            <TableColumn text="Комментарий" fx:id="commentColumn" prefWidth="225"/>
+        </columns>
+    </TableView>
+
+    <!-- Нижняя панель с информацией -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Label text="Всего заявок:"/>
+        <Label fx:id="totalCountLabel" text="0"/>
+    </HBox>
+</VBox>
